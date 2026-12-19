@@ -28,9 +28,9 @@ quiz_f32_to_bf16:               # a0 = the BF16 pattern of the binary32 pattern 
     .type quiz_fold, @function
 quiz_fold:                      # a0 = r (0 to Q), a1 = 1 when the sine of the angle a0 is negative
     srli a1, a0, 11
-    andi a1, a1, 1
     andi a0, a0, 0x7ff
     li t0, 0x400
+    andi a1, a1, 1
     bleu a0, t0, 1f
     sub a0, x0, a0
     andi a0, a0, 0x7ff
@@ -47,11 +47,17 @@ quiz_mulq15:                    # a0 = (a0 * a1) >> 15, unsigned, the product be
 
 1:
     andi t1, a1, 0x1
-    srli a1, a1, 1
+    andi t2, a1, 0x2
+    srli a1, a1, 2
     beqz t1, 3f
     add t0, t0, a0
 
 3:
+    slli a0, a0, 1
+    beqz t2, 4f
+    add t0, t0, a0
+
+4:
     slli a0, a0, 1
     bnez a1, 1b
 

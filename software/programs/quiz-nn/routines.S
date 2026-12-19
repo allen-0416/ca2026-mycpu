@@ -54,17 +54,80 @@ quiz_state_copy:                # element dst = element src, dst = a0, src = a1 
     add t2, t2, t5
     add t2, t0, t2
 
-    li t3, 32
-1:
-    lw t4, 0(t2)
-    addi t2, t2, 4
-    sw t4, 0(t1)
-    addi t3, t3, -1
-    addi t1, t1, 4
-    bnez t3, 1b
+    lw  a2,  0(t2)
+    lw  a3,  4(t2)
+    lw  a4,  8(t2)
+    lw  a5, 12(t2)
+    sw  a2,  0(t1)
+    sw  a3,  4(t1)
+    sw  a4,  8(t1)
+    sw  a5, 12(t1)
 
-    lh t4, 0(t2)
-    sh t4, 0(t1)
+    lw  a2, 16(t2)
+    lw  a3, 20(t2)
+    lw  a4, 24(t2)
+    lw  a5, 28(t2)
+    sw  a2, 16(t1)
+    sw  a3, 20(t1)
+    sw  a4, 24(t1)
+    sw  a5, 28(t1)
+
+    lw  a2, 32(t2)
+    lw  a3, 36(t2)
+    lw  a4, 40(t2)
+    lw  a5, 44(t2)
+    sw  a2, 32(t1)
+    sw  a3, 36(t1)
+    sw  a4, 40(t1)
+    sw  a5, 44(t1)
+
+    lw  a2, 48(t2)
+    lw  a3, 52(t2)
+    lw  a4, 56(t2)
+    lw  a5, 60(t2)
+    sw  a2, 48(t1)
+    sw  a3, 52(t1)
+    sw  a4, 56(t1)
+    sw  a5, 60(t1)
+
+    lw  a2, 64(t2)
+    lw  a3, 68(t2)
+    lw  a4, 72(t2)
+    lw  a5, 76(t2)
+    sw  a2, 64(t1)
+    sw  a3, 68(t1)
+    sw  a4, 72(t1)
+    sw  a5, 76(t1)
+
+    lw  a2, 80(t2)
+    lw  a3, 84(t2)
+    lw  a4, 88(t2)
+    lw  a5, 92(t2)
+    sw  a2, 80(t1)
+    sw  a3, 84(t1)
+    sw  a4, 88(t1)
+    sw  a5, 92(t1)
+
+    lw  a2, 96(t2)
+    lw  a3, 100(t2)
+    lw  a4, 104(t2)
+    lw  a5, 108(t2)
+    sw  a2, 96(t1)
+    sw  a3, 100(t1)
+    sw  a4, 104(t1)
+    sw  a5, 108(t1)
+
+    lw  a2, 112(t2)
+    lw  a3, 116(t2)
+    lw  a4, 120(t2)
+    lw  a5, 124(t2)
+    sw  a2, 112(t1)
+    sw  a3, 116(t1)
+    sw  a4, 120(t1)
+    sw  a5, 124(t1)
+
+    lh t4, 128(t2)
+    sh t4, 128(t1)
     ret
     .size quiz_state_copy, .-quiz_state_copy
 

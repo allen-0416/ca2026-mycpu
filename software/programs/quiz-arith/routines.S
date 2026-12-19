@@ -67,27 +67,29 @@ quiz_qmul15:                    # a0 = a * b in Q15, rounded, a tie away from ze
     .type quiz_udivmod, @function
 quiz_udivmod:                   # a0 = n / d, a1 = n % d (unsigned, d != 0)
     li t0, 0
-    li t1, 0
-    li t2, 32
+    bltu a0, a1, 4f
+    srli t4, a0, 1
+    li t2, 1
+    bltu t4, a1, 2f
 
 1:
-    srli t3, a0, 31
-    slli t1, t1, 1
-    or t1, t1, t3
-    slli a0, a0, 1
-
-    slli t0, t0, 1
-
-    bltu t1, a1, 2f
-    sub t1, t1, a1
-    ori t0, t0, 1
+    slli a1, a1, 1
+    slli t2, t2, 1
+    bgeu t4, a1, 1b
 
 2:
-    addi t2, t2, -1
-    bnez t2, 1b
+    bltu a0, a1, 3f
+    sub a0, a0, a1
+    or t0, t0, t2
 
+3:
+    srli t2, t2, 1
+    srli a1, a1, 1
+    bnez t2, 2b
+
+4:
+    mv a1, a0
     mv a0, t0
-    mv a1, t1
     ret
     .size quiz_udivmod, .-quiz_udivmod
 
@@ -96,17 +98,23 @@ quiz_udivmod:                   # a0 = n / d, a1 = n % d (unsigned, d != 0)
 quiz_isqrt:                     # a0 = floor(sqrt(x)), a1 = x - a0 * a0
     li t0, 0
     li t1, 0x40000000
+    bgeu a0, t1, 1f
+
+0:
+    srli t1, t1, 2
+    bltu a0, t1, 0b
 
 1:
     add t2, t0, t1
     srli t0, t0, 1
+    srli t3, t1, 2
     bltu a0, t2, 2f
     sub a0, a0, t2
     add t0, t0, t1
 
 2:
-    srli t1, t1, 2
-    bnez t1, 1b
+    mv t1, t3
+    bnez t3, 1b
     mv a1, a0
     mv a0, t0
     ret
