@@ -32,9 +32,9 @@ quiz_rank:                      # a0 = p * 1197 + o, p = a0, o = a1
     .type quiz_slot, @function
 quiz_slot:                      # a0 = quiz_states + 130 * i, i = a0
     lui t0, %hi(quiz_states)
-    addi t0, t0, %lo(quiz_states)
     slli t1, a0, 7
     slli t2, a0, 1
+    addi t0, t0, %lo(quiz_states)
     add t1, t1, t2
     add a0, t0, t1
     ret
@@ -44,23 +44,23 @@ quiz_slot:                      # a0 = quiz_states + 130 * i, i = a0
     .type quiz_state_copy, @function
 quiz_state_copy:                # element dst = element src, dst = a0, src = a1 (even)
     lui t0, %hi(quiz_states)
-    addi t0, t0, %lo(quiz_states)
     slli t1, a0, 7
     slli t5, a0, 1
+    addi t0, t0, %lo(quiz_states)
     add t1, t1, t5
-    add t1, t0, t1
     slli t2, a1, 7
     slli t5, a1, 1
+    add t1, t0, t1
     add t2, t2, t5
     add t2, t0, t2
 
     li t3, 32
 1:
     lw t4, 0(t2)
-    sw t4, 0(t1)
     addi t2, t2, 4
-    addi t1, t1, 4
+    sw t4, 0(t1)
     addi t3, t3, -1
+    addi t1, t1, 4
     bnez t3, 1b
 
     lh t4, 0(t2)
@@ -81,12 +81,12 @@ quiz_mul16:                     # a0 = a * b, a = a0, b = a1 from -4096 to 4096
 
 2:
     andi t1, a1, 0x1
+    srli a1, a1, 1
     beqz t1, 4f
     add t0, t0, a0
 
 4:
     slli a0, a0, 1
-    srli a1, a1, 1
     bnez a1, 2b
 
 3:
@@ -171,17 +171,16 @@ quiz_dfs:                       # a0 = sum over m = n..0 of (x ^ m), n = a0, x =
     beqz a0, 1f
 
     addi sp, sp, -16
-    sw ra, 12(sp)
     xor t0, a1, a0
+    sw ra, 12(sp)
     sw t0, 8(sp)
 
     addi a0, a0, -1
     call quiz_dfs
 
     lw t0, 8(sp)
-    add a0, a0, t0
-
     lw ra, 12(sp)
+    add a0, a0, t0
     addi sp, sp, 16
     ret
 

@@ -18,12 +18,12 @@ quiz_mulu:                      # a0 = a * b modulo 2^32, a = a0, b = a1
 
 1:
     andi t1, a1, 0x1
+    srli a1, a1, 1
     beqz t1, 3f
     add t0, t0, a0
 
 3:
     slli a0, a0, 1
-    srli a1, a1, 1
     bnez a1, 1b
 
 2:
@@ -35,8 +35,8 @@ quiz_mulu:                      # a0 = a * b modulo 2^32, a = a0, b = a1
     .type quiz_qmul15, @function
 quiz_qmul15:                    # a0 = a * b in Q15, rounded, a tie away from zero
     li t0, 0
-    xor t2, a0, a1
     srai t3, a0, 31
+    xor t2, a0, a1
     xor a0, a0, t3
     sub a0, a0, t3
     srai t3, a1, 31
@@ -45,12 +45,12 @@ quiz_qmul15:                    # a0 = a * b in Q15, rounded, a tie away from ze
 
 1:
     andi t1, a1, 0x1
+    srli a1, a1, 1
     beqz t1, 3f
     add t0, t0, a0
 
 3:
     slli a0, a0, 1
-    srli a1, a1, 1
     bnez a1, 1b
 
     li t1, 0x4000

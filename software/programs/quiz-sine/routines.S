@@ -16,11 +16,10 @@
     .type quiz_f32_to_bf16, @function
 quiz_f32_to_bf16:               # a0 = the BF16 pattern of the binary32 pattern a0 (no NaN)
     srli t0, a0, 16
-    andi t0, t0, 1
     li t1, 0x7fff
-
-    add a0, a0, t0
+    andi t0, t0, 1
     add a0, a0, t1
+    add a0, a0, t0
     srli a0, a0, 16
     ret
     .size quiz_f32_to_bf16, .-quiz_f32_to_bf16
@@ -48,12 +47,12 @@ quiz_mulq15:                    # a0 = (a0 * a1) >> 15, unsigned, the product be
 
 1:
     andi t1, a1, 0x1
+    srli a1, a1, 1
     beqz t1, 3f
     add t0, t0, a0
 
 3:
     slli a0, a0, 1
-    srli a1, a1, 1
     bnez a1, 1b
 
 2:
