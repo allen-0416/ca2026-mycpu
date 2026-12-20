@@ -1,0 +1,57 @@
+{
+ "schema": 2,
+ "student": "P76151505",
+ "email": "allenlin0227@gmail.com",
+ "head": "fe55607e02f160094616fa05397880d2273b5ec5",
+ "base": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "f2356c37be52890ab7c66e6310c50e293f265ed9d1e9e83ba89391f0394f1fcd",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 73,
+   "exercise": "1.5",
+   "quote": "      1.U -> (offset(0) =/= 0.U), // halfword",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For lh instruction at address 0x80000201, size = 1 and offset = 1. Since offset(0) = 1, offset(0) =/= 0.U will return io.misaligned = true.\nRefuse a misaligned access without sending a request would fail if this line incorrectly returned false,CPU will issue a memory request for an  unaligned halfword access instead of rejecit."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+   "line": 133,
+   "exercise": "5.1",
+   "quote": "  val resp = Mux(is_write, io.axi.b.bits.resp, io.axi.r.bits.resp)",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For a write transaction at address 0x208, assume is_write = true, io.axi.b.bits.resp = 2.U(SLVERR) and io.axi.r.bits.resp 0.U. Mux selects the B channel so resp = 2.U and io.core.resp.bits.error = true.B.\nThis test report SLVERR and DECERR as an error, from the channel of the transaction will fail if this line incorrectly selected the R channel. CPU will receive error = false.B and incorrectly treat failed write as success and cause the assertion to fail."
+  }
+ ],
+ "answered_at": "2026-12-20T20:12:30+0800"
+}
