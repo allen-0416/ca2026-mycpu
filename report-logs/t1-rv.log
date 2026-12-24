@@ -1,0 +1,18 @@
+make: 進入目錄「./1-single-cycle」
+cd . && MUTANT= sbt -batch -Dmycpu.build=./build "singleCycle/testOnly mycpu.singlecycle.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from ./project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:./)
+[info] RiscvTestsSpec:
+[info] The T1 core
+[info] - should pass every rv32ui test of the bootcamp
+[info]   + rv32ui: 40 of 40 passed
+[info] Run completed in 6 seconds, 902 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 8 s, completed 2026年12月22日 下午2:37:53
+make: 離開目錄「./1-single-cycle」

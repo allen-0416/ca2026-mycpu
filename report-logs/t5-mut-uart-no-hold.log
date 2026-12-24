@@ -1,0 +1,27 @@
+make: 進入目錄「./5-soc」
+cd . && MUTANT=uart-no-hold sbt -batch -Dmycpu.build=./build "soc/testOnly mycpu.soc.RiscvTestsSpec"
+[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 17.0.21)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from ./project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:./)
+[info] RiscvTestsSpec:
+[info] The SoC with the Forward pipeline
+[info] - should pass every rv32ui, rv32um, t3mi and t5bus test (mutant uart-no-hold: must fail) *** FAILED ***
+[info]   List("t5bus-uart: exit 3: case 1 failed") was not empty
+[info]   t5bus-uart: exit 3: case 1 failed (RiscvTestsSpec.scala:42)
+[info]   + rv32ui: 40 of 40 passed
+[info]   + rv32um: 8 of 8 passed
+[info]   + t3mi: 9 of 9 passed
+[info]   + t5bus: 3 of 4 passed
+[info] Run completed in 10 seconds, 14 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.soc.RiscvTestsSpec
+[error] (soc / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 11 s, completed 2026年12月20日 下午11:36:53
+make: *** [../sim/task.mk:252: test-riscv-tests] 錯誤 1
+make: 離開目錄「./5-soc」

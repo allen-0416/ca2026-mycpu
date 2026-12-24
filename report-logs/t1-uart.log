@@ -1,0 +1,5 @@
+make: 進入目錄「./1-single-cycle」
+PASS uart (console on the UART): 62 bytes echoed in order, cycles=16734 instret=16734
+PASS uart (console on PUTC): 62 bytes echoed in order, cycles=11791 instret=11791
+check-model (uart): PASS
+make: 離開目錄「./1-single-cycle」

@@ -1,0 +1,18 @@
+  PREDICT T5.Q2: notes/t5-q2.md at 1a292569e4, pushed
+  TOPGEN   soc/runMain mycpu.soc.Emit ./build/t5-forward-w1/gen uartDivider=16 variant=Forward divLatency=34 tickDivisor=1 syncRead=1 ramWait=1 bootRom=./build/sw/boot/boot.bin
+  PREDICT T5.Q2: notes/t5-q2.md at 1a292569e4, pushed
+  VERILATE ./build/t5-forward-w1/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+  PREDICT T5.Q2: notes/t5-q2.md at 1a292569e4, pushed
+task  variant     arch          benchmark         cycles   instret  cpi    score  score_unit         run_cycles  run_instret  run_cpi  exit  hpm_cycles  hpm_instret  hpm1    hpm2    hpm3  hpm4   hpm5    hpm6    hpm7    hpm8
+T5    Forward+w1  rv32im_zicsr  dhrystone         687058   243020   2.827  414    DMIPS/MHz*1000     779786      273376       2.852    0     687128      243041       0       43509   0     11500  87018   152540  193006  23
+T5    Forward+w1  rv32im_zicsr  duremark          2552044  921133   2.771  7836   DureMark/MHz*1000  2615322     941332       2.778    0     2552377     921147       0       142033  0     59183  284066  627668  660270  43
+T5    Forward+w1  rv32im_zicsr  qrcode-table-L    1725117  630122   2.738  -      -                  8874511     3217185      2.758    0     1725144     630138       92174   83410   0     43334  166820  532483  260164  31
+T5    Forward+w1  rv32im_zicsr  qrcode-table-M    1740512  637716   2.729  -      -                  8874511     3217185      2.758    0     1740539     637732       92548   83770   0     43225  167540  532105  267358  31
+T5    Forward+w1  rv32im_zicsr  qrcode-table-Q    2270226  825486   2.750  -      -                  8874511     3217185      2.758    0     2270253     825502       133824  108706  0     56218  217412  693322  343944  31
+T5    Forward+w1  rv32im_zicsr  qrcode-table-H    2822184  1023198  2.758  -      -                  8874511     3217185      2.758    0     2822211     1023214      176936  134044  0     68949  268088  863283  421710  31
+T5    Forward+w1  rv32im_zicsr  qrcode-bitwise-L  1894792  695003   2.726  -      -                  9868169     3599003      2.742    0     1894819     695019       92173   93366   0     42373  186732  623685  254806  31
+T5    Forward+w1  rv32im_zicsr  qrcode-bitwise-M  2024767  746678   2.712  -      -                  9868169     3599003      2.742    0     2024794     746694       92547   100215  0     41703  200430  683851  259538  31
+T5    Forward+w1  rv32im_zicsr  qrcode-bitwise-Q  2584781  946013   2.732  -      -                  9868169     3599003      2.742    0     2584808     946029       133823  126946  0     54592  253892  860955  335486  31
+T5    Forward+w1  rv32im_zicsr  qrcode-bitwise-H  3056427  1114075  2.743  -      -                  9868169     3599003      2.742    0     3056454     1114091      176935  147078  0     67661  294156  988620  414960  31
+bench-run: wrote ../build/t5-q2.csv

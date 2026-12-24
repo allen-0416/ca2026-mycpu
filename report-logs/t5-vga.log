@@ -1,0 +1,43 @@
+make: 進入目錄「./5-soc」
+  RUN     vgatest.elf: 1 frame(s), cycles=1609895 instret=679701
+  RUN     nyancat.elf: 1 frame(s), cycles=1609362 instret=513512
+  PASS    vgatest-1: equals the golden frame
+  PASS    nyancat-1: equals the golden frame
+  MUTANT  VGA_SHIFT=1: the picture one pixel late
+  RUN     vgatest.elf: 1 frame(s), cycles=1609895 instret=679701
+  RUN     nyancat.elf: 1 frame(s), cycles=1609362 instret=513512
+  PASS    vgatest-1: differs from the golden frame, as it must
+  PASS    nyancat-1: differs from the golden frame, as it must
+  OK      check-vga
+  RUN     qrcode-vga.elf: 6 frame(s), cycles=13368058 instret=5300209
+  PASS    qr-classic: decodes to https://github.com/sysprog21/ca2026-mycpu
+  PASS    qr-color: decodes to https://github.com/sysprog21/ca2026-mycpu
+  PASS    qr-dots: decodes to https://github.com/sysprog21/ca2026-mycpu
+  PASS    qr-rounded: decodes to https://github.com/sysprog21/ca2026-mycpu
+  PASS    qr-gradient: decodes to https://github.com/sysprog21/ca2026-mycpu
+  PASS    qr-logo: decodes to https://github.com/sysprog21/ca2026-mycpu
+  PASS    qr-classic: equals the golden frame
+  PASS    qr-color: equals the golden frame
+  PASS    qr-dots: equals the golden frame
+  PASS    qr-rounded: equals the golden frame
+  PASS    qr-gradient: equals the golden frame
+  PASS    qr-logo: equals the golden frame
+  MUTANT  QR_MUTANT=1: format information of another mask
+  RUN     qrcode-vga.elf: 6 frame(s), cycles=14208062 instret=5652056
+  PASS    qr-classic: does not decode, as it must (read: '')
+  PASS    qr-color: does not decode, as it must (read: '')
+  PASS    qr-dots: does not decode, as it must (read: '')
+  PASS    qr-rounded: does not decode, as it must (read: '')
+  PASS    qr-gradient: does not decode, as it must (read: '')
+  PASS    qr-logo: does not decode, as it must (read: '')
+  OK      check-qr
+  RUN     console on PUTC: exit 5, cycles=16477787 instret=7531539
+  PASS    console on PUTC: the session printed the expected text (239 lines)
+  RUN     console on the UART: exit 5, cycles=17164906 instret=7915387
+  PASS    console on the UART: the session printed the expected text (239 lines)
+  PASS    qr-classic: decodes to https://github.com/sysprog21/ca2026-mycpu
+  PASS    qr-logo-text: decodes to sysprog21
+  PASS    qr-classic: equals the golden frame
+  PASS    nyancat-1: equals the golden frame
+  OK      check-shell
+make: 離開目錄「./5-soc」

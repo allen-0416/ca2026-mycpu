@@ -1,0 +1,18 @@
+make: 進入目錄「./5-soc」
+  TOPGEN   soc/runMain mycpu.soc.Emit ./build/t5-forward-vgashift/gen uartDivider=16 variant=Forward divLatency=34 tickDivisor=1 syncRead=1 ramWait=0 bootRom=./build/sw/boot/boot.bin vgaShift=1
+  VERILATE ./build/t5-forward-vgashift/Vsim
+  RUN     vgatest.elf: 1 frame(s), cycles=1609895 instret=679701
+  RUN     nyancat.elf: 1 frame(s), cycles=1609362 instret=513512
+  PASS    vgatest-1: equals the golden frame
+  PASS    nyancat-1: equals the golden frame
+  MUTANT  VGA_SHIFT=1: the picture one pixel late
+  RUN     vgatest.elf: 1 frame(s), cycles=1609895 instret=679701
+  RUN     nyancat.elf: 1 frame(s), cycles=1609362 instret=513512
+  PASS    vgatest-1: differs from the golden frame, as it must
+  PASS    nyancat-1: differs from the golden frame, as it must
+  OK      check-vga
+  RUN     qrcode-vga.elf: 6 frame(s), cycles=13368058 instret=5300209
+  FAIL    the QR decoder failed (exit 127):
+          ./sim/tests/vga-frames.sh: 列 111: uv: command not found
+make: *** [../sim/vga.mk:152: check-qr] 錯誤 1
+make: 離開目錄「./5-soc」

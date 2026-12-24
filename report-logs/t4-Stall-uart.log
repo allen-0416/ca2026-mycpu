@@ -1,0 +1,5 @@
+make: 進入目錄「./4-pipeline」
+PASS uart (console on the UART): 62 bytes echoed in order, cycles=16829 instret=7274
+PASS uart (console on PUTC): 62 bytes echoed in order, cycles=12235 instret=5830
+check-model (uart): PASS
+make: 離開目錄「./4-pipeline」

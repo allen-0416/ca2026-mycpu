@@ -1,0 +1,2 @@
+  PREDICT T1.Q2: notes/t1-q2.md at d841d579bb, pushed
+sim: halted: cause=5 (bad-address) pc=0x80000194 cycles=820 instret=819
