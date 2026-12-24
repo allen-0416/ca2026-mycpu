@@ -1,0 +1,10 @@
+# software/runtime/link.ld: LENGTH = 256K; RAM_BYTES=262144
+n=200 min=-8376441 max=8366059
+sorted=1 checksum=0xbbb77bac
+cycles=31237 instret=31237
+
+# the stack pointer, and the store that failed before
+pc=80000008 inst=00040117 next=8000000c rd=2 val=80040008 mem=- csr=- trap=- halt=0 mip=-
+pc=8000000c inst=ff810113 next=80000010 rd=2 val=80040000 mem=- csr=- trap=- halt=0 mip=-
+pc=80000190 inst=fe010113 next=80000194 rd=2 val=8003ffe0 mem=- csr=- trap=- halt=0 mip=-
+pc=80000194 inst=00912a23 next=80000198 rd=0 val=00000000 mem=w:8003fff4:4:00000000 csr=- trap=- halt=0 mip=-
