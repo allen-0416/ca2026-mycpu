@@ -1,0 +1,16 @@
+# Exercise 1.3 with the original line put back: rd_source selects Link for jal alone
+- should run fibonacci and quicksort in assembly as the golden model does, at one cycle each *** FAILED ***
+  instruction 5 (cycle 6):
+    core:  80000014  00c080e7  jalr ra, 12(ra)          ra <- 0x8000001c, pc <- 0x8000001c
+    model: 80000014  00c080e7  jalr ra, 12(ra)          ra <- 0x80000018, pc <- 0x8000001c
+    fields that differ:
+      rdValue: core 0x8000001c, model 0x80000018
+    before it:
+      80000004  00000413  addi s0, zero, 0         s0 <- 0x00000000
+- should give every RV32I instruction its flags, register fields and write-back source *** FAILED ***
+  chisel3.simulator.FailedExpectationException: Failed Expectation
+------------------------------------------------------------------------------
+Observed value: 'RdSource(0=Alu)'
+Expected value: 'RdSource(2=Link)'
+JALR (0x23070267): rd_source @[1-single-cycle/src/test/scala/mycpu/singlecycle/T1DecodeSpec.scala:59:45]
+------------------------------------------------------------------------------

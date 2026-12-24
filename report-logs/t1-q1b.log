@@ -1,0 +1,7 @@
+# strings, CONSOLE_UART=1, UART_DIVIDER=67
+cycles=160511 instret=160511
+
+# from the retire logs: writes of TXDATA and reads of STATUS
+divider  instret  characters  STATUS reads  reads while the FIFO was full
+      8    41658         232           982                            750
+     67   160511         232         17961                          17729

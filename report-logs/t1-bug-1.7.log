@@ -1,0 +1,9 @@
+# Exercise 1.7 with the original line put back: resp.valid := req.valid
+- should pass on a device that makes the core wait, and a device's own error *** FAILED ***
+  chisel3.simulator.FailedExpectationException: Failed Expectation
+------------------------------------------------------------------------------
+Observed value: 'Bool(true)'
+Expected value: 'Bool(false)'
+the other devices' answers do not count @[1-single-cycle/src/test/scala/mycpu/singlecycle/DecodeMapSpec.scala:109:34]
+- should hold a store to TXDATA while the FIFO is full, and send every byte once *** FAILED ***
+  0 was not greater than 245 only 0 cycles without a record (T1UartSpec.scala:56)
